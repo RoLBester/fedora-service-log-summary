@@ -1,0 +1,18 @@
+[build-system]
+requires = ["flit_core>=3.11,<5"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "fedora-service-log-summary"
+version = "1.0.0"
+description = "Count journal entries and errors by system or user service"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.scripts]
+fedora-service-log-summary = "fedora_service_log_summary:main"
+
+[project.urls]
+Repository = "https://github.com/RoLBester/fedora-service-log-summary"

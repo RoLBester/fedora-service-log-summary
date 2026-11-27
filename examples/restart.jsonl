@@ -1,0 +1,6 @@
+{"_SYSTEMD_USER_UNIT":"worker.service","_SYSTEMD_UNIT":"user@1000.service","PRIORITY":"6","MESSAGE":"Worker started"}
+{"_SYSTEMD_USER_UNIT":"worker.service","_SYSTEMD_UNIT":"user@1000.service","PRIORITY":"3","MESSAGE":"Worker could not read a job"}
+{"_SYSTEMD_USER_UNIT":"worker.service","_SYSTEMD_UNIT":"user@1000.service","PRIORITY":"0","MESSAGE":"Worker stopped processing jobs"}
+{"_SYSTEMD_UNIT":"worker.service","PRIORITY":"4","MESSAGE":"Queue is nearly full"}
+{"_SYSTEMD_UNIT":"worker.service","MESSAGE":"Queue depth changed"}
+{"PRIORITY":"3","MESSAGE":"A job failed before service attribution"}
