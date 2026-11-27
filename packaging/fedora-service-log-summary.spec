@@ -1,5 +1,5 @@
 Name:           fedora-service-log-summary
-Version:        1.0.0
+Version:        1.0.1
 Release:        1%{?dist}
 Summary:        Count journal entries and errors by system or user service
 License:        MIT
@@ -35,5 +35,8 @@ priority and the number with an unknown priority.
 %{_bindir}/%{name}
 
 %changelog
+* Fri Nov 27 2026 RoLBester <89691967+RoLBester@users.noreply.github.com> - 1.0.1-1
+- Document a repeatable journal demo and source setup on Fedora 45.
+
 * Fri Nov 27 2026 RoLBester <89691967+RoLBester@users.noreply.github.com> - 1.0.0-1
 - Package the journal export summary command.

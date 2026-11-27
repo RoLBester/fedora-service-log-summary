@@ -4,7 +4,7 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "fedora-service-log-summary"
-version = "1.0.0"
+version = "1.0.1"
 description = "Count journal entries and errors by system or user service"
 readme = "README.md"
 requires-python = ">=3.10"
