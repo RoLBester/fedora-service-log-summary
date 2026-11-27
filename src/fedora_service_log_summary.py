@@ -7,6 +7,7 @@ import sys
 from collections import defaultdict
 from contextlib import nullcontext
 from dataclasses import dataclass
+from decimal import Decimal
 
 
 @dataclass
@@ -26,8 +27,8 @@ def service_key(entry):
 
 
 def priority(value):
-    if type(value) is int and 0 <= value <= 7:
-        return value
+    if isinstance(value, Decimal) and 0 <= value <= 7:
+        return int(value)
     if isinstance(value, str) and len(value) == 1 and value in "01234567":
         return int(value)
     return None
@@ -37,11 +38,6 @@ def reject_constant(token):
     raise ValueError(f"invalid JSON constant {token}")
 
 
-def journal_integer(token):
-    # Only priorities 0 through 7 matter. Skip conversion of large journal counters.
-    return int(token) if len(token) <= 2 else 8
-
-
 def summarize(stream):
     groups = defaultdict(Counts)
     for number, raw in enumerate(stream, start=1):
@@ -49,7 +45,8 @@ def summarize(stream):
             line = raw.decode("utf-8")
             if not line.strip():
                 continue
-            entry = json.loads(line, parse_constant=reject_constant, parse_int=journal_integer)
+            # Decimal preserves integer tokens of any length, including unrelated journal fields.
+            entry = json.loads(line, parse_int=Decimal, parse_constant=reject_constant)
             if not isinstance(entry, dict):
                 raise ValueError("expected a JSON object")
             key = service_key(entry)

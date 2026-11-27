@@ -47,16 +47,23 @@ deactivate
 
 ## Build the RPM
 
-In a disposable Fedora 45 VM, install Git and Mock with `sudo dnf install git mock`. Run the following from a clean checkout of v1.0.0. The archive prefix matches the source directory expected by the spec.
+In a disposable Fedora 45 build VM, install the tools and grant your build account access to Mock.
+
+```sh
+sudo dnf install git mock
+sudo usermod -aG mock "$(id -un)"
+```
+
+Sign out and back in so the new group takes effect. From a clean checkout of v1.0.0, build the source RPM and then the binary RPM.
 
 ```sh
 target="fedora-45-$(uname -m)"
 mkdir -p build/sources build/srpm build/rpm
 git archive --format=tar.gz --prefix=fedora-service-log-summary-1.0.0/ \
     -o build/sources/fedora-service-log-summary-1.0.0.tar.gz HEAD
-sudo mock -r "$target" --buildsrpm --spec packaging/fedora-service-log-summary.spec \
+mock -r "$target" --buildsrpm --spec packaging/fedora-service-log-summary.spec \
     --sources build/sources --resultdir "$PWD/build/srpm"
-sudo mock -r "$target" --rebuild build/srpm/*.src.rpm --resultdir "$PWD/build/rpm"
+mock -r "$target" --rebuild build/srpm/*.src.rpm --resultdir "$PWD/build/rpm"
 ```
 
 Install `build/rpm/fedora-service-log-summary-1.0.0-1.fc45.noarch.rpm` with DNF on Fedora 45. The RPM uses Fedora's system Python.
